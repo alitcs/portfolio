@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { cancelFloatingScroll, floatTo, transitionPage } from './motion'
 import './App.css'
@@ -15,6 +15,8 @@ import './Motion.css'
 
 const AdminPage = lazy(() => import('./AdminPage'))
 const portfolioApiUrl = import.meta.env.VITE_PORTFOLIO_API_URL || 'https://yqi8ai42g8.execute-api.us-east-2.amazonaws.com'
+const settingsUrl = `${portfolioApiUrl.replace(/\/$/, '')}/settings`
+type GetAccessToken = () => Promise<string>
 
 type Page = 'home' | 'index' | 'project' | 'work' | 'admin'
 type BlobOverlay = {
@@ -242,7 +244,7 @@ function App() {
         {page === 'work' && <WorkDetailPage item={workItems.find((item) => item.slug === workSlug)} />}
         {page === 'project' && <ProjectInquiryPage />}
         {page === 'admin' && <Suspense fallback={<p role="status">Loading admin…</p>}>
-          <AdminPage><HomeWorkSection /></AdminPage>
+          <AdminPage>{getAccessToken => <HomeWorkSection getAccessToken={getAccessToken} />}</AdminPage>
         </Suspense>}
       </main>
 
@@ -250,32 +252,75 @@ function App() {
   )
 }
 
-function HomePage() {
-  const [businessPartnerCount, setBusinessPartnerCount] = useState(5)
+function HomePage({ getAccessToken }: { getAccessToken?: GetAccessToken }) {
+  const [businessPartnerCount, setBusinessPartnerCount] = useState(0)
+  const [countLoaded, setCountLoaded] = useState(false)
+  const [editingCount, setEditingCount] = useState(false)
+  const [savingCount, setSavingCount] = useState(false)
+  const [countMessage, setCountMessage] = useState('')
 
   useEffect(() => {
     const controller = new AbortController()
 
     async function loadPartnerCount() {
       try {
-        const response = await fetch(`${portfolioApiUrl.replace(/\/$/, '')}/settings`, {
+        const response = await fetch(settingsUrl, {
           signal: controller.signal,
           cache: 'no-store',
         })
-        if (!response.ok) return
+        if (!response.ok) throw new Error('Could not load settings')
 
         const { businessPartnerCount: count } = await response.json()
-        if (!controller.signal.aborted && Number.isSafeInteger(count) && count >= 0) {
-          setBusinessPartnerCount(count)
-        }
+        if (!Number.isSafeInteger(count) || count < 0) throw new Error('Invalid partner count')
+        if (controller.signal.aborted) return
+        setBusinessPartnerCount(count)
+        setCountLoaded(true)
       } catch {
-        // Keep the default visible if the settings request fails.
+        if (!controller.signal.aborted && getAccessToken) {
+          setCountMessage('Could not load the saved count. Refresh to try again.')
+        }
       }
     }
 
     void loadPartnerCount()
     return () => controller.abort()
-  }, [])
+  }, [getAccessToken])
+
+  async function savePartnerCount(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!getAccessToken || savingCount) return
+    const rawCount = new FormData(event.currentTarget).get('count')
+    const count = typeof rawCount === 'string' && rawCount.trim() ? Number(rawCount) : NaN
+    if (!Number.isSafeInteger(count) || count < 0) {
+      setCountMessage('Enter a non-negative whole number.')
+      return
+    }
+
+    setSavingCount(true)
+    setCountMessage('')
+    try {
+      const token = await getAccessToken()
+      const response = await fetch(settingsUrl, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ businessPartnerCount: count }),
+      })
+      if (response.status === 401 || response.status === 403) {
+        setCountMessage('Save was denied. Sign in again with your admin account.')
+        return
+      }
+      if (!response.ok) throw new Error('Save failed')
+      const saved = await response.json()
+      if (saved?.businessPartnerCount !== count) throw new Error('Invalid save response')
+      setBusinessPartnerCount(count)
+      setEditingCount(false)
+      setCountMessage('Saved.')
+    } catch {
+      setCountMessage('Could not save the count. Try again.')
+    } finally {
+      setSavingCount(false)
+    }
+  }
 
   return (
     <>
@@ -288,7 +333,25 @@ function HomePage() {
           <p className="hero-statement">Engineering<br />Experiences</p>
           <p>Software Engineer</p>
           <p>Founder & CTO - <a className="hero-company-link" href="https://www.vironixai.ca" target="_blank" rel="noopener noreferrer">Vironix AI</a></p>
-          <p>Business Partners: <span className="hero-partner-count">{businessPartnerCount}</span></p>
+          {editingCount ? <form className="hero-partner-editor" onSubmit={savePartnerCount}>
+            <label htmlFor="business-partner-count">Business Partners:</label>
+            <input id="business-partner-count" name="count" type="number" min="0" step="1"
+              defaultValue={businessPartnerCount} autoFocus required disabled={savingCount} />
+            <button type="submit" disabled={savingCount}>{savingCount ? 'Saving…' : 'Save'}</button>
+            <button type="button" disabled={savingCount} onClick={() => {
+              setEditingCount(false)
+              setCountMessage('')
+            }}>Cancel</button>
+          </form> : <p>Business Partners: {getAccessToken && countLoaded
+            ? <button type="button" className="hero-partner-count hero-partner-edit"
+                aria-label={`Edit business partner count, currently ${businessPartnerCount}`}
+                onClick={() => {
+                  setCountMessage('')
+                  setEditingCount(true)
+                }}>{businessPartnerCount}</button>
+            : <span className="hero-partner-count">{businessPartnerCount}</span>}
+          </p>}
+          {getAccessToken && <span className="hero-partner-status" role="status">{countMessage}</span>}
         </div>
         <nav className="hero-actions" aria-label="Explore my portfolio or start a project">
           <a className="hero-cta" href="#work-gallery">
@@ -308,8 +371,8 @@ function HomePage() {
   )
 }
 
-function HomeWorkSection() {
-  return <WorkShowcase items={workItems} intro={<HomePage />} />
+function HomeWorkSection({ getAccessToken }: { getAccessToken?: GetAccessToken }) {
+  return <WorkShowcase items={workItems} intro={<HomePage getAccessToken={getAccessToken} />} />
 }
 
 function WorkDetailPage({ item }: { item?: WorkItem }) {

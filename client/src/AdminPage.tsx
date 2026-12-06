@@ -15,6 +15,13 @@ Amplify.configure({
 
 type Screen = 'loading' | 'login' | 'new-password' | 'code' | 'portfolio'
 
+async function getAccessToken() {
+  const { tokens } = await fetchAuthSession()
+  const token = tokens?.accessToken
+  if (!token) throw new Error('Your session expired. Sign in again to save.')
+  return token.toString()
+}
+
 async function getAdminScreen(): Promise<Screen> {
   const { tokens } = await fetchAuthSession()
   if (!tokens?.accessToken) return 'login'
@@ -24,7 +31,7 @@ async function getAdminScreen(): Promise<Screen> {
   throw new Error('This account does not belong to the admins group.')
 }
 
-export default function AdminPage({ children }: { children: ReactNode }) {
+export default function AdminPage({ children }: { children: (getToken: () => Promise<string>) => ReactNode }) {
   const [screen, setScreen] = useState<Screen>('loading')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -101,7 +108,7 @@ export default function AdminPage({ children }: { children: ReactNode }) {
       <button type="button" disabled={busy} onClick={() => { void leave() }}>Sign out</button>
       {error && <p role="alert">{error}</p>}
     </div>
-    {children}
+    {children(getAccessToken)}
   </>
 
   const heading = screen === 'new-password' ? 'Set a new password' : screen === 'code' ? 'Enter your verification code' : 'Admin sign-in'

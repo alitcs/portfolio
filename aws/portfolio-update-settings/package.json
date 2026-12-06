@@ -1,0 +1,7 @@
+{
+  "name": "portfolio-update-settings",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"const fs = require('node:fs'); const { stripTypeScriptTypes } = require('node:module'); const code = stripTypeScriptTypes(fs.readFileSync('index.mts', 'utf8')); fs.mkdirSync('dist', { recursive: true }); fs.writeFileSync('dist/index.mjs', code)\""
+  }
+}
