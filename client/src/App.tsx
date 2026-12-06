@@ -14,6 +14,7 @@ import './Landing.css'
 import './Motion.css'
 
 const AdminPage = lazy(() => import('./AdminPage'))
+const portfolioApiUrl = import.meta.env.VITE_PORTFOLIO_API_URL || 'https://yqi8ai42g8.execute-api.us-east-2.amazonaws.com'
 
 type Page = 'home' | 'index' | 'project' | 'work' | 'admin'
 type BlobOverlay = {
@@ -250,6 +251,32 @@ function App() {
 }
 
 function HomePage() {
+  const [businessPartnerCount, setBusinessPartnerCount] = useState(5)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadPartnerCount() {
+      try {
+        const response = await fetch(`${portfolioApiUrl.replace(/\/$/, '')}/settings`, {
+          signal: controller.signal,
+          cache: 'no-store',
+        })
+        if (!response.ok) return
+
+        const { businessPartnerCount: count } = await response.json()
+        if (!controller.signal.aborted && Number.isSafeInteger(count) && count >= 0) {
+          setBusinessPartnerCount(count)
+        }
+      } catch {
+        // Keep the default visible if the settings request fails.
+      }
+    }
+
+    void loadPartnerCount()
+    return () => controller.abort()
+  }, [])
+
   return (
     <>
       <section className="home-hero" id="overview" aria-label="Portfolio introduction">
@@ -261,7 +288,7 @@ function HomePage() {
           <p className="hero-statement">Engineering<br />Experiences</p>
           <p>Software Engineer</p>
           <p>Founder & CTO - <a className="hero-company-link" href="https://www.vironixai.ca" target="_blank" rel="noopener noreferrer">Vironix AI</a></p>
-          <p>Business Partners: <span className="hero-partner-count">5</span></p>
+          <p>Business Partners: <span className="hero-partner-count">{businessPartnerCount}</span></p>
         </div>
         <nav className="hero-actions" aria-label="Explore my portfolio or start a project">
           <a className="hero-cta" href="#work-gallery">
