@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { cancelFloatingScroll, floatTo, transitionPage } from './motion'
 import './App.css'
@@ -13,7 +13,9 @@ import './Responsive.css'
 import './Landing.css'
 import './Motion.css'
 
-type Page = 'home' | 'index' | 'project' | 'work'
+const AdminPage = lazy(() => import('./AdminPage'))
+
+type Page = 'home' | 'index' | 'project' | 'work' | 'admin'
 type BlobOverlay = {
   canvas: HTMLCanvasElement
   setActive: (active: boolean) => void
@@ -30,6 +32,7 @@ declare global {
 
 function getPage(): Page {
   const route = window.location.pathname.replace(/^\/+|\/+$/g, '')
+  if (route === 'admin') return 'admin'
   if (route === '' || route === 'home') return 'home'
   if (route === 'index' || legacyGalleryFilter(window.location.pathname)) return 'index'
   if (route.startsWith('work/')) return 'work'
@@ -237,6 +240,9 @@ function App() {
         {isPortfolio && <HomeWorkSection />}
         {page === 'work' && <WorkDetailPage item={workItems.find((item) => item.slug === workSlug)} />}
         {page === 'project' && <ProjectInquiryPage />}
+        {page === 'admin' && <Suspense fallback={<p role="status">Loading admin…</p>}>
+          <AdminPage><HomeWorkSection /></AdminPage>
+        </Suspense>}
       </main>
 
     </div>

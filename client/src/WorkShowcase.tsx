@@ -239,7 +239,7 @@ export default function WorkShowcase({ items, intro }: { items: readonly WorkIte
     if (next === filter) return
     setFilter(next)
     const url = new URL(location.href)
-    url.pathname = '/'
+    if (!/^\/admin\/?$/.test(url.pathname)) url.pathname = '/'
     if (next === 'all') url.searchParams.delete('category')
     else url.searchParams.set('category', next)
     url.hash = 'work-gallery'
