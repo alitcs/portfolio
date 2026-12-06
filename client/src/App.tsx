@@ -254,8 +254,8 @@ function HomePage() {
         <div className="hero-editorial">
           <p className="hero-statement">Engineering<br />Experiences</p>
           <p>Software Engineer</p>
-          <p>CTO - <a href="https://www.vironixai.ca" target="_blank" rel="noopener noreferrer">Vironix AI</a></p>
-          <p>Business Partners: 5</p>
+          <p>Founder & CTO - <a className="hero-company-link" href="https://www.vironixai.ca" target="_blank" rel="noopener noreferrer">Vironix AI</a></p>
+          <p>Business Partners: <span className="hero-partner-count">5</span></p>
         </div>
         <nav className="hero-actions" aria-label="Explore my portfolio or start a project">
           <a className="hero-cta" href="#work-gallery">
