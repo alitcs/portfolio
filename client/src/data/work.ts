@@ -2,6 +2,7 @@ export type WorkItem = {
   slug: string
   title: string
   galleryTitle?: string
+  gallerySubtitle?: string
   category: 'Experience' | 'Freelance' | 'Projects' | 'Community & extracurricular'
   blurb: string
   summary: string
@@ -12,6 +13,7 @@ export type WorkItem = {
   image: string
   previewUrl?: string
   previewImage?: string
+  galleryPreviewImage?: string
   links: readonly { label: string; href: string }[]
 }
 
@@ -22,6 +24,7 @@ export const workItems: readonly WorkItem[] = [
   {
     slug: 'ontario-government-govtechon',
     title: 'Ontario Government — GovTechON',
+    galleryTitle: 'Ontario Government',
     category: 'Experience',
     role: 'Software Engineer',
     dates: 'May 2026 — Present',
@@ -35,6 +38,7 @@ export const workItems: readonly WorkItem[] = [
   {
     slug: 'vironix-ai',
     title: 'VironixAI',
+    gallerySubtitle: 'Technical Co-Founder',
     category: 'Experience',
     role: 'Technical Co-Founder / Founding Software Engineer',
     dates: 'Sep 2025 — Present',
@@ -74,6 +78,7 @@ export const workItems: readonly WorkItem[] = [
   {
     slug: 'fishn',
     title: 'fishn',
+    gallerySubtitle: 'Fishing guide booking site',
     category: 'Freelance',
     blurb: 'Guided fishing, from choosing the water to requesting a session.',
     summary: 'Designed and deployed a website for an Ontario fishing guide, turning interest in private shoreline and ice fishing into structured booking requests.',
@@ -81,11 +86,13 @@ export const workItems: readonly WorkItem[] = [
     technical: 'React, TypeScript, Vite, Netlify Forms, form validation, responsive photography.',
     image: '/item-images/fishn.png',
     previewUrl: 'https://fishn.netlify.app/',
+    galleryPreviewImage: '/gallery-previews/fishn.jpg',
     links: [{ label: 'Visit website', href: 'https://fishn.netlify.app/' }],
   },
   {
     slug: 'interior-studio-website',
     title: 'Interior Design R',
+    gallerySubtitle: 'Bilingual studio website',
     category: 'Freelance',
     blurb: 'Turning design inspiration into client inquiries.',
     summary: 'Designed and deployed a bilingual studio website that turns project inspiration into useful client inquiries.',
@@ -93,11 +100,13 @@ export const workItems: readonly WorkItem[] = [
     technical: 'React, TypeScript, Vite, English/Persian content, Netlify Forms.',
     image: '/item-images/interiordesignr.png',
     previewUrl: 'https://interiordesignr.netlify.app/',
+    galleryPreviewImage: '/gallery-previews/interior-studio-website.png',
     links: [{ label: 'Visit website', href: 'https://interiordesignr.netlify.app/' }],
   },
   {
     slug: 'getmyportfolio',
     title: 'GetMyPortfolio',
+    gallerySubtitle: 'Custom portfolio service',
     category: 'Freelance',
     blurb: 'Custom portfolios, from first request to finished site.',
     summary: 'My own portfolio service, where clients request websites I personally design and develop.',
@@ -105,11 +114,13 @@ export const workItems: readonly WorkItem[] = [
     technical: 'React, TypeScript, Netlify Forms, contact validation.',
     image: '/item-images/99portfolio.png',
     previewUrl: 'https://getmyportfolio.com/',
+    galleryPreviewImage: '/gallery-previews/getmyportfolio.png',
     links: [{ label: 'Visit website', href: 'https://getmyportfolio.com/' }],
   },
   {
     slug: 'little-genius-island-website-booking-system',
     title: 'Little Genius Island',
+    gallerySubtitle: 'Program enrollment website',
     category: 'Freelance',
     blurb: 'Helping families find programs and apply.',
     summary: 'A client-intake website helping families explore daycare, piano, and tutoring programs.',
@@ -117,11 +128,13 @@ export const workItems: readonly WorkItem[] = [
     technical: 'React, TypeScript, form validation, Netlify Forms.',
     image: '/item-images/little-genius.png',
     previewUrl: 'https://littlegeniusisland.ca/',
+    galleryPreviewImage: '/gallery-previews/little-genius-island-website-booking-system.png',
     links: [{ label: 'Visit website', href: 'https://littlegeniusisland.ca/' }],
   },
   {
     slug: 'jtc-property-services-website-booking-system',
     title: 'JTC Property Services',
+    gallerySubtitle: 'Website & quote requests',
     category: 'Freelance',
     blurb: 'Property services, with a clear path to a quote.',
     summary: 'Built a property-services website that presents the company’s work and collects quote requests.',
@@ -129,12 +142,13 @@ export const workItems: readonly WorkItem[] = [
     technical: 'HTML, CSS, responsive navigation, FormSubmit.',
     image: '/item-images/jtc.png',
     previewUrl: 'https://majestic-youtiao-4bc24e.netlify.app/',
+    galleryPreviewImage: '/gallery-previews/jtc-property-services-website-booking-system.png',
     links: [{ label: 'Visit website', href: 'https://majestic-youtiao-4bc24e.netlify.app/' }],
   },
   {
     slug: 'tutoring',
     title: 'Tutoring',
-    category: 'Freelance',
+    category: 'Community & extracurricular',
     blurb: 'Math, physics, and English at each student’s pace.',
     summary: 'Supported students ages 6–18 in math, advanced functions, calculus, physics, and English.',
     highlights: ['Adapted lessons to each learner’s pace and needs.', 'Worked privately and with Little Genius Island and Best Brains.'],
@@ -145,6 +159,7 @@ export const workItems: readonly WorkItem[] = [
   {
     slug: 'digital-duel',
     title: 'Digital Duel',
+    gallerySubtitle: 'Two-player game',
     category: 'Projects',
     blurb: 'Two-player action with custom movement and projectile physics.',
     summary: 'A local two-player shooter with C/SDL2 and browser versions, built around custom movement and projectile physics.',
@@ -152,6 +167,7 @@ export const workItems: readonly WorkItem[] = [
     technical: 'C, SDL2, frame-rate-independent movement, resource management.',
     image: '/item-images/digital-duel.png',
     previewUrl: 'https://digitalduel.netlify.app/',
+    galleryPreviewImage: '/gallery-previews/digital-duel.png',
     links: [{ label: 'Visit website', href: 'https://digitalduel.netlify.app/' }, { label: 'View source', href: 'https://github.com/alitcs/Digital-Duel' }],
   },
   {
@@ -164,12 +180,14 @@ export const workItems: readonly WorkItem[] = [
     technical: 'Python, PyGame, asyncio, WebSockets, JavaScript.',
     image: '/item-images/roboticarm.png',
     previewUrl: 'https://roboticarmcontrol.netlify.app/',
+    galleryPreviewImage: '/gallery-previews/robotic-arm-control-system-with-web-ui.png',
     links: [{ label: 'Visit website', href: 'https://roboticarmcontrol.netlify.app/' }, { label: 'View source', href: 'https://github.com/alitcs/Robotic-Arm-UI' }],
   },
   {
     slug: 'secret-santa',
     title: 'Secret Santa Automation',
     galleryTitle: 'Secret Santa',
+    gallerySubtitle: 'Gift exchange automation',
     category: 'Projects',
     blurb: 'Random gift matches, with the emails taken care of.',
     summary: 'A command-line tool that creates Secret Santa pairings and emails each person their assignment.',
@@ -177,11 +195,13 @@ export const workItems: readonly WorkItem[] = [
     technical: 'Bash, associative arrays, shuf, Linux mail.',
     image: '/item-images/secret-santa.png',
     previewUrl: 'https://secretsantash.netlify.app/',
+    galleryPreviewImage: '/gallery-previews/secret-santa.png',
     links: [{ label: 'Visit website', href: 'https://secretsantash.netlify.app/' }, { label: 'View source', href: 'https://github.com/alitcs/Secret-Santa' }],
   },
   {
     slug: 'connect-ops',
     title: 'Connect OPS',
+    gallerySubtitle: 'Public-service networking prototype',
     category: 'Community & extracurricular',
     blurb: 'An award-winning public-service networking prototype.',
     summary: 'An employee networking prototype built by a four-person team; third place at the OGT Summer 2026 hackathon.',
@@ -189,12 +209,14 @@ export const workItems: readonly WorkItem[] = [
     technical: 'React, TypeScript, Node/Express, Three.js.',
     image: '/item-images/ops.png',
     previewUrl: 'https://connectops.netlify.app/',
+    galleryPreviewImage: '/gallery-previews/connect-ops.png',
     links: [{ label: 'View live demo', href: 'https://connectops.netlify.app/' }],
   },
   {
     slug: 't-a-s-c-website-development',
     title: 'Toronto Autonomous Systems Collective',
     galleryTitle: 'Toronto Autonomous Systems Collective',
+    gallerySubtitle: 'Team website',
     category: 'Community & extracurricular',
     blurb: 'A maintained web presence for an autonomous systems team.',
     summary: 'Designed, deployed, and maintained the Toronto Autonomous Systems Collective’s public website.',
@@ -202,11 +224,13 @@ export const workItems: readonly WorkItem[] = [
     technical: 'React, TypeScript, responsive UI, deployment.',
     image: '/item-images/tasc.png',
     previewUrl: 'https://tasctmu.com/',
+    galleryPreviewImage: '/gallery-previews/t-a-s-c-website-development.png',
     links: [{ label: 'Visit website', href: 'https://tasctmu.com/' }],
   },
   {
     slug: 'under-the-tree-charity',
     title: 'Under The Tree',
+    gallerySubtitle: 'Winter outreach initiative',
     category: 'Community & extracurricular',
     blurb: 'Over $1,000 raised for meals, clothing, and blankets.',
     summary: 'Founded a winter outreach initiative, raising over $1,000 for meals, clothing, and blankets.',

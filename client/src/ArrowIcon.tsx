@@ -3,6 +3,7 @@ const paths = {
   down: 'M12 3v18m-7-7 7 7 7-7',
   up: 'M12 21V3m-7 7 7-7 7 7',
   left: 'M21 12H3m7-7-7 7 7 7',
+  right: 'M3 12h18m-7-7 7 7-7 7',
 }
 
 export default function ArrowIcon({ direction = 'up-right' }: { direction?: keyof typeof paths }) {

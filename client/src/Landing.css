@@ -20,8 +20,6 @@
 .home-nav-label small { margin-left: 5px; color: #555; font: 400 15px/1 var(--sans); }
 .monochrome-shell .home-header .home-contacts a:hover { color: #555; }
 .monochrome-shell .gallery-exhibition .home-hero { display: block; height: var(--landing-height); min-height: var(--landing-height); padding: 0; }
-.gallery-exhibition .home-hero .hero-blur { inset: -5% 0 auto; width: 100%; height: 110%; opacity: .65; filter: blur(35px); }
-.gallery-exhibition .home-hero .hero-blur img { width: 74%; height: 100%; transform: scale(1.35); }
 .hero-intro { position: absolute; z-index: 5; top: 30%; left: 5%; width: 35%; }
 .hero-eyebrow { margin: 0 0 14px; color: #444; font: 400 17.5px/1.5 var(--sans); }
 .hero-intro h1 { margin: 0; color: #171717; font: 400 clamp(40px, 4vw, 64px)/1.05 var(--sans); letter-spacing: -.06em; }

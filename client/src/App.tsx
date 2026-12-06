@@ -97,7 +97,7 @@ function App() {
     if (!createOverlay || !main || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const records = new Map<HTMLElement, { overlay: BlobOverlay; inView: boolean }>()
-    const sections = '#overview, .gallery-screen, .inquiry-page, .detail-main > .work-detail'
+    const sections = '#overview, .gallery-expanded, .inquiry-page, .detail-main > .work-detail'
     let maskFrame = 0
     let disposed = false
 
@@ -105,7 +105,7 @@ function App() {
       maskFrame = 0
       if (disposed) return
       const elements = Array.from(document.querySelectorAll(
-        'h1, h2, h3, p, label, input, textarea, button, .header-contacts a, .hero-actions, .gallery-toolbar, .gallery-scene-header, .gallery-info-toggle, .inquiry-nav',
+        'h1, h2, h3, p, label, input, textarea, button, .header-contacts a, .hero-actions, .gallery-toolbar, .inquiry-nav',
       )).map((element) => element.getBoundingClientRect()).filter((bounds) => bounds.width && bounds.height)
 
       for (const [target, { overlay, inView }] of records) {
@@ -165,9 +165,7 @@ function App() {
         const { overlay } = record
         const lightWork = target.classList.contains('work-detail-tutoring') || target.classList.contains('work-detail-ontario-government-govtechon')
         const isDetail = page === 'work' || target.classList.contains('gallery-expanded')
-        overlay.canvas.style.opacity = target.classList.contains('gallery-scene')
-          ? (compactViewport ? '0.28' : '0.32')
-          : (compactViewport || page === 'project' ? '0.18' : '0.23')
+        overlay.canvas.style.opacity = compactViewport || page === 'project' ? '0.18' : '0.23'
         overlay.canvas.style.mixBlendMode = isDetail && !lightWork ? 'screen' : 'multiply'
         overlay.canvas.style.filter = !isDetail || lightWork ? 'brightness(0)' : 'none'
       }
@@ -249,20 +247,19 @@ function HomePage() {
   return (
     <>
       <section className="home-hero" id="overview" aria-label="Portfolio introduction">
-        <div className="hero-blur" aria-hidden="true">
-          <img src="/images/hero-flower.png" alt="" />
-        </div>
         <div className="hero-intro">
           <p className="hero-eyebrow">Software engineer · Toronto, Canada</p>
           <h1>Ali Hamoudi</h1>
         </div>
         <div className="hero-editorial">
-          <p className="hero-statement">Useful software.<br />Built for real people.</p>
-          <p>Engineering experiences</p>
+          <p className="hero-statement">Engineering<br />Experiences</p>
+          <p>Software Engineer</p>
+          <p>CTO - <a href="https://www.vironixai.ca" target="_blank" rel="noopener noreferrer">Vironix AI</a></p>
+          <p>Business Partners: 5</p>
         </div>
         <nav className="hero-actions" aria-label="Explore my portfolio or start a project">
           <a className="hero-cta" href="#work-gallery">
-            <span className="hero-action-label">See my work<small>Projects, client work &amp; experience</small></span>
+            <span className="hero-action-label">See my work<small>Experience &amp; client work</small></span>
           </a>
           <a className="hero-build-cta" href="/start-project"><span className="hero-action-label">Start a project<small>Tell me what you’d like me to build</small></span></a>
         </nav>

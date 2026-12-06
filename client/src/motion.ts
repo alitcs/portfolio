@@ -136,6 +136,14 @@ export function installGalleryMomentum(gallery: HTMLElement) {
   }
 }
 
+export function setFramingOrigin(element: HTMLElement, origin: DOMRect) {
+  const percent = (distance: number, size: number) => `${Math.min(100, Math.max(0, distance / size * 100))}%`
+  element.style.setProperty('--route-top', percent(origin.top, innerHeight))
+  element.style.setProperty('--route-right', percent(innerWidth - origin.right, innerWidth))
+  element.style.setProperty('--route-bottom', percent(innerHeight - origin.bottom, innerHeight))
+  element.style.setProperty('--route-left', percent(origin.left, innerWidth))
+}
+
 export async function transitionPage(update: () => void, origin: DOMRect, project: boolean) {
   cancelFloatingScroll()
   if (reducedMotion()) {
@@ -144,10 +152,7 @@ export async function transitionPage(update: () => void, origin: DOMRect, projec
   }
   const root = document.documentElement
   root.dataset.routeTransition = project ? 'project' : 'portfolio'
-  root.style.setProperty('--route-top', `${origin.top / innerHeight * 100}%`)
-  root.style.setProperty('--route-right', `${(innerWidth - origin.right) / innerWidth * 100}%`)
-  root.style.setProperty('--route-bottom', `${(innerHeight - origin.bottom) / innerHeight * 100}%`)
-  root.style.setProperty('--route-left', `${origin.left / innerWidth * 100}%`)
+  setFramingOrigin(root, origin)
   let committed = false
   const commit = () => { committed = true; update() }
   try {

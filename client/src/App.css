@@ -385,9 +385,6 @@ h1, h2, h3, p { margin-top: 0; }
 
 .home-hero { width: 100%; height: 100svh; min-height: 650px; position: relative; overflow: hidden; background: #fbfbfa; isolation: isolate; }
 .visually-hidden { width: 1px; height: 1px; position: absolute; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
-.hero-blur { width: 60%; height: 108%; position: absolute; top: -4%; left: 37%; z-index: -1; display: grid; place-items: center; overflow: hidden; opacity: .8; filter: blur(35px); mask-image: radial-gradient(ellipse at 52% 43%, #000 0%, #000 37%, transparent 76%); }
-.hero-blur img { width: 54%; height: 100%; display: block; object-fit: cover; transform: scale(1.7); }
-.hero-blur::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 54% 46%, #26351d88 0, #26351d44 38%, transparent 76%); mix-blend-mode: multiply; }
 .hero-image-frame { width: clamp(174px, 14vw, 235px); height: clamp(265px, 36.5vh, 350px); position: absolute; top: 45%; left: 58.8%; z-index: 3; padding: 3px; border: 2px solid #fff; background: #0c180f; transform: translate(-50%, -50%); }
 .hero-image-frame > img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .frame-index { width: 50px; height: 50px; position: absolute; top: 25%; right: -56px; display: grid; place-items: center; border: 1px solid #fff; color: #fff; font: 11px/1 var(--mono); }
@@ -425,8 +422,6 @@ h1, h2, h3, p { margin-top: 0; }
   .home-header .home-contacts a span { min-width: 18px; font-size: 9px; }
   .home-header .home-contacts a:nth-child(3), .home-header .home-contacts a:nth-child(6) { line-height: 1.1; }
   .home-header .menu-toggle { top: 14px; right: 11px; }
-  .hero-blur { width: 100%; height: 54%; top: 36%; left: 0; opacity: .75; filter: blur(26px); }
-  .hero-blur img { width: 48%; height: 100%; }
   .hero-image-frame { width: clamp(154px, 45vw, 205px); height: clamp(235px, 68vw, 310px); top: 64%; left: 59%; }
   .frame-index { width: 42px; height: 42px; right: -47px; font-size: 9px; }
   .hero-annotation-lines { top: 18%; height: 80%; }
@@ -561,8 +556,6 @@ h1, h2, h3, p { margin-top: 0; }
 .home-main { min-height: 100svh; overflow: visible; }
 .home-hero { height: 100svh; min-height: 0; }
 .home-header .main-nav { max-height: calc(100svh - 80px); overflow-y: auto; }
-.hero-blur { background: radial-gradient(ellipse at center, #b5b8af 0%, #e1e2dd 35%, transparent 72%); filter: blur(35px); }
-.hero-blur::after { display: none; }
 .hero-image-frame { background: #d3d5ce; }
 
 @property --focus-width {
@@ -687,19 +680,6 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .home-header .home-contacts a span { font: 400 11px/1.05 var(--sans); letter-spacing: 0; }
 .home-hero { background: #f5f5f3; }
-.hero-blur {
-  width: 76%; height: 110%; top: -5%; left: 18%;
-  opacity: .7; filter: blur(35px);
-  background: none;
-  mask-image: radial-gradient(ellipse at 48% 50%, #000 0%, #000 35%, transparent 76%);
-}
-.hero-blur img { width: 74%; height: 100%; filter: grayscale(1); transform: scale(1.35); }
-.home-hero::before {
-  content: ''; position: absolute; z-index: 0; width: 76%; height: 110%; top: -5%; left: 18%;
-  pointer-events: none; background: url('/images/film-grain.svg') 0 0 / 180px 180px repeat;
-  mix-blend-mode: soft-light; opacity: .55;
-  mask-image: radial-gradient(ellipse at 48% 50%, #000 0%, #000 35%, transparent 76%);
-}
 .hero-image-frame {
   width: clamp(165px, 15vw, 225px); height: 54%; max-height: 560px;
   top: 54%; left: 40%; padding: 0; border: 1px solid #fff; background: #171916;
@@ -782,9 +762,6 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 760px) {
   .home-header .home-contacts a { font-size: 12px; line-height: 1.05; letter-spacing: 0; }
   .home-header .home-contacts a span { font-size: 10px; }
-  .hero-blur { width: 100%; height: 75%; top: 20%; left: 0; filter: blur(25px); }
-  .hero-blur img { width: 75%; }
-  .home-hero::before { width: 100%; height: 75%; top: 20%; left: 0; }
   .hero-image-frame { width: clamp(120px, 35vw, 180px); height: 42%; top: 58%; left: 31%; }
   .hero-frame-cross { font-size: 30px; }
   .hero-cta { top: 30%; left: 6%; width: auto; font-size: 15px; }
