@@ -3,17 +3,11 @@ import ArrowIcon from './ArrowIcon'
 import WorkSceneMedia from './WorkSceneMedia'
 import WorkDetailContent from './WorkDetailContent'
 import type { WorkItem } from './data/work'
-import { galleryDetailHref, galleryFilters as filters, galleryReturnKey as returnKey, legacyGalleryFilter, parseGalleryFilter, type GalleryFilter as Filter } from './galleryNavigation'
+import { categoryFilters, galleryDetailHref, galleryFilters as filters, galleryReturnKey as returnKey, legacyGalleryFilter, parseGalleryFilter, type GalleryFilter as Filter } from './galleryNavigation'
 import { cancelFloatingScroll, floatTo, setFramingOrigin } from './motion'
 import './Gallery.css'
 
 const categoryOrder = ['Experience', 'Freelance', 'Projects', 'Community & extracurricular']
-const categoryFilters = {
-  Experience: 'experience',
-  Freelance: 'freelance',
-  Projects: 'extracurricular',
-  'Community & extracurricular': 'extracurricular',
-} satisfies Record<WorkItem['category'], Filter>
 
 type GalleryOrigin = { slug: string; scrollY: number }
 
@@ -30,7 +24,7 @@ function initialFilter(): Filter {
   if (filter) return filter
   const legacy = legacyGalleryFilter(location.pathname)
   if (legacy) return legacy
-  return location.pathname === '/index' && !location.hash ? readReturnPosition()?.filter || 'all' : 'all'
+  return location.pathname === '/index' && !location.hash ? readReturnPosition()?.filter || 'experience' : 'experience'
 }
 
 function scrollToGalleryTarget(target: string) {
@@ -88,7 +82,7 @@ export default function WorkShowcase({ items, intro }: { items: readonly WorkIte
   const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null)
   const suppressSwipeClick = useRef(false)
   const ordered = [...items].sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category))
-  const visible = ordered.filter(item => filter === 'all' || categoryFilters[item.category] === filter)
+  const visible = ordered.filter(item => categoryFilters[item.category] === filter)
   const expandedIndex = visible.findIndex(item => item.slug === expandedSlug)
   const expandedItem = visible[expandedIndex]
 
@@ -143,7 +137,7 @@ export default function WorkShowcase({ items, intro }: { items: readonly WorkIte
       const returning = location.pathname === '/index' && !location.search && !location.hash
       const url = new URL(location.href)
       url.pathname = '/'
-      if (filter !== 'all') url.searchParams.set('category', filter)
+      url.searchParams.set('category', filter)
       if (!url.hash) url.hash = returning && saved?.filter === filter ? `item-${saved.slug}` : 'work-gallery'
       history.replaceState(history.state, '', url)
     }
@@ -240,8 +234,7 @@ export default function WorkShowcase({ items, intro }: { items: readonly WorkIte
     setFilter(next)
     const url = new URL(location.href)
     if (!/^\/admin\/?$/.test(url.pathname)) url.pathname = '/'
-    if (next === 'all') url.searchParams.delete('category')
-    else url.searchParams.set('category', next)
+    url.searchParams.set('category', next)
     url.hash = 'work-gallery'
     history.pushState(null, '', url)
     requestAnimationFrame(() => {

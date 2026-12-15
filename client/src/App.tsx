@@ -385,7 +385,7 @@ function WorkDetailPage({ item }: { item?: WorkItem }) {
       <section className="work-not-found">
         <p>Project not found</p>
         <h1>That work could not be found.</h1>
-        <a href="/#work-gallery">Browse all work</a>
+        <a href="/#work-gallery">Browse work</a>
       </section>
     )
   }
