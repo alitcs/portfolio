@@ -332,7 +332,7 @@ function HomePage({ getAccessToken }: { getAccessToken?: GetAccessToken }) {
         <div className="hero-editorial">
           <p className="hero-statement">Engineering<br />Experiences</p>
           <p>Software Engineer</p>
-          <p>Founder & CTO - <a className="hero-company-link" href="https://www.vironixai.ca" target="_blank" rel="noopener noreferrer">Vironix AI</a></p>
+          <p>CTO - <a className="hero-company-link" href="https://www.vironixai.ca" target="_blank" rel="noopener noreferrer">Vironix AI</a></p>
           {editingCount ? <form className="hero-partner-editor" onSubmit={savePartnerCount}>
             <label htmlFor="business-partner-count">Business Partners:</label>
             <input id="business-partner-count" name="count" type="number" min="0" step="1"
